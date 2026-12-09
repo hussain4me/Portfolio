@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alex Chen · Software Engineer</title>
+  <!-- Google Fonts & Font Awesome for clean icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f9fafc;
+      color: #1e293b;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* header / nav */
+    header {
+      background-color: #ffffff;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(6px);
+      background-color: rgba(255, 255, 255, 0.85);
+      border-bottom: 1px solid #e9eef3;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      color: #0b1b2f;
+    }
+
+    .logo span {
+      color: #2d6a4f;
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: #334155;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #2d6a4f;
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: #0f172a;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* buttons */
+    .btn {
+      display: inline-block;
+      background: #1e293b;
+      color: #ffffff;
+      font-weight: 500;
+      padding: 0.7rem 1.6rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: background 0.2s, transform 0.1s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #1e293b;
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .btn-outline:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .btn:hover {
+      background: #0f172a;
+    }
+
+    .btn-outline:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    /* hero section */
+    .hero {
+      padding: 5rem 0 4rem;
+    }
+
+    .hero-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 1 1 350px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #e2f0e9;
+      color: #1e4a3b;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      letter-spacing: 0.3px;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-text h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      color: #0b1b2f;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-text h1 span {
+      color: #2d6a4f;
+      border-bottom: 3px solid #b7e4c7;
+      padding-bottom: 0.1rem;
+    }
+
+    .hero-text p {
+      font-size: 1.1rem;
+      color: #475569;
+      max-width: 550px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-avatar {
+      flex: 0 0 260px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .avatar-box {
+      background: linear-gradient(145deg, #ffffff, #f1f5f9);
+      padding: 0.8rem;
+      border-radius: 50%;
+      box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.7);
+    }
+
+    .avatar-box i {
+      font-size: 9rem;
+      color: #1e293b;
+      background: #e2e8f0;
+      padding: 1.5rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 200px;
+      height: 200px;
+      box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.02);
+    }
+
+    /* section styling */
+    section {
+      padding: 5rem 0;
+      border-top: 1px solid #e9eef3;
+    }
+
+    .section-header {
+      margin-bottom: 3rem;
+    }
+
+    .section-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #2d6a4f;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0b1b2f;
+    }
+
+    .section-header p {
+      color: #64748b;
+      font-size: 1.05rem;
+      max-width: 650px;
+      margin-top: 0.6rem;
+    }
+
+    /* skills grid */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 0.5rem;
+    }
+
+    .skill-item {
+      background: #ffffff;
+      padding: 0.7rem 1.4rem;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #1e293b;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+      border: 1px solid #e2e8f0;
+      transition: all 0.1s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .skill-item i {
+      color: #2d6a4f;
+      font-size: 1rem;
+      width: 1.2rem;
+    }
+
+    .skill-item:hover {
+      border-color: #b7e4c7;
+      background: #f4fbf7;
+    }
+
+    /* projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .project-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 1.8rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+      border: 1px solid #eef2f6;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 36px -12px rgba(0, 0, 0, 0.1);
+      border-color: #d0dfd7;
+    }
+
+    .project-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1.2rem;
+      color: #2d6a4f;
+      background: #e9f3ee;
+      width: 3rem;
+      height: 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 16px;
+    }
+
+    .project-card h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.6rem;
+      color: #0b1b2f;
+    }
+
+    .project-card p {
+      color: #475569;
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      flex: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-tags span {
+      background: #f1f5f9;
+      color: #1e293b;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.3rem 0.9rem;
+      border-radius: 30px;
+      letter-spacing: 0.2px;
+    }
+
+    .project-link {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #1e293b;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap 0.15s, color 0.15s;
+      border-bottom: 1.5px solid transparent;
+      align-self: flex-start;
+    }
+
+    .project-link i {
+      font-size: 0.8rem;
+      transition: transform 0.15s;
+    }
+
+    .project-link:hover {
+      color: #2d6a4f;
+      gap: 10px;
+    }
+
+    .project-link:hover i {
+      transform: translateX(2px);
+    }
+
+    /* experience / education */
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .exp-item {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      background: #ffffff;
+      padding: 1.8rem;
+      border-radius: 20px;
+      border: 1px solid #eef2f6;
+      transition: border 0.15s;
+    }
+
+    .exp-item:hover {
+      border-color: #cbd5e1;
+    }
+
+    .exp-icon {
+      background: #e9f3ee;
+      color: #1e4a3b;
+      width: 3rem;
+      height: 3rem;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .exp-content {
+      flex: 1;
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .exp-header h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #0b1b2f;
+    }
+
+    .exp-date {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #64748b;
+      background: #f8fafc;
+      padding: 0.25rem 1rem;
+      border-radius: 30px;
+      border: 1px solid #e9eef3;
+    }
+
+    .exp-company {
+      font-weight: 500;
+      color: #2d6a4f;
+      margin-bottom: 0.7rem;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .exp-content p {
+      color: #475569;
+      font-size: 0.95rem;
+    }
+
+    /* footer */
+    footer {
+      background: #ffffff;
+      border-top: 1px solid #e9eef3;
+      padding: 2.5rem 0;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .footer-copy {
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #1e293b;
+      font-size: 1.2rem;
+      transition: color 0.15s, transform 0.15s;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: #2d6a4f;
+      transform: translateY(-2px);
+    }
+
+    /* responsive */
+    @media (max-width: 768px) {
+      nav {
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .nav-links {
+        gap: 1.2rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero-text h1 {
+        font-size: 2.4rem;
+      }
+
+      .hero-content {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .hero-text p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .section-header h2 {
+        font-size: 1.9rem;
+      }
+
+      .exp-item {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-text h1 {
+        font-size: 1.9rem;
+      }
+
+      .btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.85rem;
+      }
+
+      .avatar-box i {
+        font-size: 6rem;
+        width: 150px;
+        height: 150px;
+      }
+
+      .hero-avatar {
+        flex: 0 0 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">Z<span>KH</span></div>
+        <ul class="nav-links">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact" class="btn-outline btn" style="padding: 0.5rem 1.2rem;">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" style="border-top: none;">
+      <div class="container hero-content">
+        <div class="hero-text">
+          <span class="hero-badge">✨ Software Engineer</span>
+          <h1>Building scalable <span>systems</span> & clean interfaces.</h1>
+          <p>I'm Hussain — full-stack engineer with 5+ years of experience. I design resilient architectures, write maintainable code, and care deeply about performance and developer experience.</p>
+          <div class="hero-actions">
+            <a href="#work" class="btn">View projects</a>
+            <a href="#contact" class="btn btn-outline">Get in touch</a>
+          </div>
+        </div>
+        <div class="hero-avatar">
+          <div class="avatar-box">
+            <i class="fas fa-code"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Technical toolkit</div>
+          <h2>Skills & technologies</h2>
+          <p>Modern stack, cloud-native, and pragmatic tooling — used daily to ship robust products.</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-item"><i class="fab fa-js"></i> JavaScript / TypeScript</div>
+          <div class="skill-item"><i class="fab fa-react"></i> React & Next.js</div>
+          <div class="skill-item"><i class="fab fa-node-js"></i> Node.js / Express</div>
+          <div class="skill-item"><i class="fab fa-python"></i> Python (FastAPI)</div>
+          <div class="skill-item"><i class="fas fa-database"></i> PostgreSQL / MongoDB</div>
+          <div class="skill-item"><i class="fas fa-cloud"></i> AWS / Docker / K8s</div>
+          <div class="skill-item"><i class="fas fa-code-branch"></i> CI/CD & Git</div>
+          <div class="skill-item"><i class="fas fa-chart-line"></i> System design</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects / Work -->
+    <section id="work">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Featured work</div>
+          <h2>Projects I'm proud of</h2>
+          <p>From high-traffic APIs to developer tools — a few things I've built and maintained.</p>
+        </div>
+        <div class="projects-grid">
+          <!-- project 1 -->
+          <article class="project-card">
+            <div class="project-icon"><i class="fas fa-chart-pie"></i></div>
+            <h3>Core Banking</h3>
+            <p>Khore a core banking system for a Nigerian deposit-taking institution, that meet all CBN compliance</p>
+            <div class="project-tags">
+              <span>Laravel</span>
+              <span>PostgreSQL</span>
+              <span>Livewire </span>
+              <span>Tailwind, built with Vite </span>
+              <span>Redis</span>
+              <span>Docker</span>
+            </div>
+            <a href="#" class="project-link">Case study <i class="fas fa-arrow-right"></i></a>
+          </article>
+
+          <!-- project 2 -->
+          <article class="project-card">
+            <div class="project-icon"><i class="fas fa-cubes"></i></div>
+            <h3>MFB Solo App </h3>
+            <p>this application is simply integrated into core banking system just to handle transaction done by either by staff or custoners. a nd it meet CBN compliance requirements.</p>
+            <div class="project-tags">
+              <span>Laravel</span>
+              <span>PostgreSQL</span>
+              <span>Livewire </span>
+              <span>Tailwind, built with Vite </span>
+              <span>Redis</span>
+              <span>Docker</span>
+            </div>
+            <a href="#" class="project-link">Explore library <i class="fas fa-arrow-right"></i></a>
+          </article>
+
+          <!-- project 3 -->
+          <article class="project-card">
+            <div class="project-icon"><i class="fas fa-shield-alt"></i></div>
+            <h3>AuthGuard microservice</h3>
+            <p>Centralized authentication & authorization service with JWT, RBAC, and audit logging. Serves 30+ internal services.</p>
+            <div class="project-tags">
+              <span>Go</span>
+              <span>gRPC</span>
+              <span>PostgreSQL</span>
+              <span>Docker</span>
+            </div>
+            <a href="#" class="project-link">Architecture overview <i class="fas fa-arrow-right"></i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Education -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Background</div>
+          <h2>Experience & education</h2>
+          <p>Professional journey and academic foundation.</p>
+        </div>
+
+        <div class="exp-list">
+          <!-- work 1 -->
+          <div class="exp-item">
+            <div class="exp-icon"><i class="fas fa-briefcase"></i></div>
+            <div class="exp-content">
+              <div class="exp-header">
+                <h3>Software Engineer</h3>
+                <span class="exp-date">2024 – Present</span>
+              </div>
+              <div class="exp-company"><i class="fas fa-building"></i> FinaQ Inc.</div>
+              <p>Built and shipped client-facing web apps using Php,JS/query, custom css, bootstrap, and MSSQL, that meet cbn and finance standard. Introduced automated testing and CI pipelines, cutting release regressions by 70%.</p>
+            </div>
+          </div>
+
+          <!-- work 2 -->
+          <div class="exp-item">
+            <div class="exp-icon"><i class="fas fa-briefcase"></i></div>
+            <div class="exp-content">
+              <div class="exp-header">
+                <h3>Full Stack Developer</h3>
+                <span class="exp-date">2022 – 2024</span>
+              </div>
+              <div class="exp-company"><i class="fas fa-building"></i> Zeichnen Service Pvt Ltd, Delhi, India</div>
+              <p>Customizing and implementing new features based on clients request the Enterprise solution and shipped client-facing web apps using Php/Codeigniter, Mysql, JS/query and Bootstrap</p>
+            </div>
+          </div>
+
+          <!-- education -->
+          <div class="exp-item">
+            <div class="exp-icon"><i class="fas fa-graduation-cap"></i></div>
+            <div class="exp-content">
+              <div class="exp-header">
+                <h3>HND. Computer Science</h3>
+                <span class="exp-date">2014 – 2016</span>
+              </div>
+              <div class="exp-company"><i class="fas fa-university"></i> The Polytechnic Ibadan</div>
+              <p>Focus on distributed systems and algorithms. Graduated with honors; thesis on consensus algorithms in microservices.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer / Contact -->
+  <footer id="contact">
+    <div class="container footer-content">
+      <div class="footer-copy">
+        <i class="fas fa-envelope" style="margin-right: 8px; color: #2d6a4f;"></i> hussain4me@yahoo.com &nbsp;·&nbsp; © 2026
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/hussain4me" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/zubair-kehinde" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="Stack Overflow"><i class="fab fa-stack-overflow"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- smooth scroll (small tweak) -->
+  <script>
+    (function() {
+      // smooth scroll for anchor links (already using scroll-behavior, but just in case)
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if (href === "#" || href === "") return;
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
